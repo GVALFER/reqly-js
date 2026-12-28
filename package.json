@@ -1,0 +1,59 @@
+{
+    "name": "@gauts/reqly-js",
+    "version": "0.1.6",
+    "description": "A lightweight, typed HTTP client for browsers and Node.js, built on native Fetch with retries, timeouts, and progress tracking.",
+    "license": "MIT",
+    "author": "GVALFER",
+    "homepage": "https://gauts.dev/reqly-js",
+    "repository": {
+        "type": "git",
+        "url": "git+https://github.com/GVALFER/reqly-js.git"
+    },
+    "keywords": [
+        "fetch",
+        "fetcher",
+        "http",
+        "request",
+        "retry",
+        "typescript"
+    ],
+    "type": "module",
+    "packageManager": "npm@11.17.0",
+    "engines": {
+        "node": ">=22.0.0"
+    },
+    "files": [
+        "dist",
+        "LICENSE",
+        "README.md",
+        "SECURITY.md"
+    ],
+    "exports": {
+        ".": {
+            "types": "./dist/index.d.ts",
+            "import": "./dist/index.js"
+        }
+    },
+    "scripts": {
+        "clean": "node --input-type=module --eval \"import { rmSync } from 'node:fs'; rmSync('dist', { force: true, recursive: true })\"",
+        "build": "npm run clean && tsc -p tsconfig.build.json",
+        "typecheck": "tsc --noEmit",
+        "lint": "eslint src tests examples",
+        "test": "node --import tsx --test tests/*.test.ts",
+        "check": "npm run build && npm run lint && npm run typecheck && npm test",
+        "prepack": "npm run check"
+    },
+    "publishConfig": {
+        "access": "public"
+    },
+    "devDependencies": {
+        "@eslint/js": "^9.39.5",
+        "@types/node": "^24.10.0",
+        "esbuild": "^0.25.12",
+        "eslint": "^9.39.5",
+        "globals": "^16.5.0",
+        "tsx": "^4.23.0",
+        "typescript": "^5.9.3",
+        "typescript-eslint": "8.67.0"
+    }
+}
